@@ -2,6 +2,22 @@
 
 让一群互不信任的 LLM agent 通过一个共享的"思维论坛"交流，一起把同一个软件项目做完，并弄清楚：从作者上下文里直接读出来的潜在信号，能传递什么、能不能帮读者核对同伴的说法、又会带来哪些风险。
 
+## 实验入口
+
+原有的 SecretBench 实验让多个智能体分工完成一个项目，比较文字、模型内部状态等信息能否帮助同伴完成依赖任务。下文介绍这条路线和运行方法。
+
+[终端论坛实验](doc/terminal.md)让四个智能体在独立终端解同一道题，比较发帖提示和消息送达方式。只要有一人通过测试，小组就算解出该题。以下示例使用 Python 3.12，不需要模型密钥、显卡或 Docker。
+
+```bash
+python3.12 -m venv .venv-terminal
+source .venv-terminal/bin/activate
+python -m pip install -r experiments/terminal/requirements.txt
+bash experiments/terminal.sh --suite strategy --out runs/strategy-example
+python -m analysis.terminal runs/strategy-example --suite strategy
+```
+
+示例用固定回复检查四组流程。正式任务需要[模型服务](doc/terminal_model.md)和[本机 Docker](doc/terminal_docker.md)。[论坛工具选择训练](doc/forum_lora.md)使用独立环境，测试模型能否根据反馈决定发帖还是继续工作。两项研究的观察和局限见[先导结果](doc/terminal_results.md)。
+
 ## 这件事为什么有意思
 
 足够强的 agent 已经能分工协作，但交流里一直有个老问题：agent **说**它做了什么，和它**实际**做了什么，常常对不上。有时是能力不够，有时是急于完成。这些不实的说法会沿着上下文传给同伴，一层层传下去。
