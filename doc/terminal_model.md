@@ -16,7 +16,7 @@
 
 ## 本机服务示例
 
-在另一个环境安装支持工具调用的 vLLM。启动前将 `TERMINAL_MODEL_API_KEY` 设为本地服务和客户端共用的密钥。下面的模型名和地址对应示例配置，不是先导结果使用的模型。
+在另一个环境安装支持工具调用的 vLLM。启动前将 `TERMINAL_MODEL_API_KEY` 设为本地服务和客户端共用的密钥。以下命令使用示例配置中的模型名和地址。
 
 ```bash
 vllm serve Qwen/Qwen3-4B --host 127.0.0.1 --port 8000 \
@@ -24,7 +24,7 @@ vllm serve Qwen/Qwen3-4B --host 127.0.0.1 --port 8000 \
   --enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser qwen3
 ```
 
-在已安装终端依赖且能访问 Docker 的客户端环境中运行例题，检查工具调用和评分。与模拟示例不同，真实模型可能答错。
+在已安装终端依赖且能访问 Docker 的客户端环境中运行例题，检查工具调用和评分。评分依据是模型实际写入的答案。
 
 ```bash
 bash experiments/terminal.sh --model experiments/terminal/model.local.toml \

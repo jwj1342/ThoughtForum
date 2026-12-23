@@ -44,7 +44,7 @@ def _tests(root: Path, option: str = '# --ctrf is optional') -> Path:
 
 @pytest.mark.parametrize(('code', 'reward', 'passed'), [(0, '1\n', True), (2, '0', False), (0, '0.5', False)])
 def test_preserves_scoring(tmp_path: Path, code: int, reward: str, passed: bool) -> None:
-    """评分在重启和复制后执行，按分数文件而不是退出码判定。"""
+    """容器重启并复制测试后，按分数文件判定结果。"""
     directory = _tests(tmp_path)
     scorer = Scorer(code, reward)
     result = asyncio.run(grade(scorer.run, tmp_path, 'container', 10))

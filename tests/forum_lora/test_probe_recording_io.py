@@ -48,7 +48,7 @@ def _assert_failed(out: Path, operation: str) -> None:
 
 
 def test_scalar_write_failure(tmp_path: Path) -> None:
-    """确认回调返回成功也不能掩盖指标写入失败。"""
+    """确认指标写入失败时记录运行失败。"""
     with patch("training.forum_lora.recording._tensorboard.TensorBoard.scalar", side_effect=OSError("disk full")):
         assert run(tmp_path, {}, _work) == Failure("recording.scalar", "disk full")
     _assert_failed(tmp_path, "recording.scalar")

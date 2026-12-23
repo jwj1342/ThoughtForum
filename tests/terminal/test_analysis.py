@@ -4,7 +4,7 @@ from analysis.terminal.__main__ import Group, Member, summarize
 
 
 def _group(task: str, arm: str, score: bool | None) -> Group:
-    """同一题四人中只有一人的成绩可变。"""
+    """固定后三条轨迹为零分，单独设置第一条轨迹的成绩。"""
     return Group(task=task, condition=arm, metrics=[
         Member(actor=f'a{i}', score=score if i == 0 else False, published=0, peer_bodies={},
                paid_forum=0, probes_completed=0) for i in range(4)
@@ -28,7 +28,7 @@ def test_paired_results() -> None:
 
 
 def test_pass_with_missing_score() -> None:
-    """已有一人通过时，其他人缺分不改变小组结论。"""
+    """一条轨迹通过、另一条缺分时，小组结果为通过。"""
     group = _group('one', 'A', None)
     assert group.passed() is None
     group.metrics[1].score = True

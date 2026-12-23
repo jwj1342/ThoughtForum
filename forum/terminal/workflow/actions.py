@@ -68,7 +68,7 @@ async def perform(env: Execution, t: Turn, a: Action, index: int) -> Result[tupl
 
 
 async def respond(env: Execution, t: Turn, calls: tuple[Call, ...], index: int) -> Step:
-    """每次回复最多执行一个终端命令或等待，探针不能夹带普通动作。"""
+    """每次回复最多执行一次命令或等待，指定交流步骤单独处理。"""
     if t.probe:
         result, probe_payload = probe(env.waits.room, t, calls, env.config, index)
         event: Object = {

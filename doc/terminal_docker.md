@@ -1,6 +1,6 @@
 # 终端环境和离线评分
 
-每组四个智能体从同一份镜像启动，各自修改自己的文件。模型服务由主机访问，容器从启动到评分都不联网。需要 Linux 本机 Docker、可用的 BuildKit 构建器和 `/var/run/docker.sock` 访问权限。构建会下载公开镜像和软件包，不读取个人 Docker 配置。
+每组四个智能体从同一份镜像启动，各自修改自己的文件。模型服务由主机访问，容器从启动到评分都不联网。需要 Linux 本机 Docker、可用的 BuildKit 构建器和 `/var/run/docker.sock` 访问权限。构建使用独立的 Docker 配置下载公开镜像和软件包。
 
 ## 容器复验
 
@@ -20,7 +20,7 @@ bash experiments/terminal.sh --suite delivery --docker --out runs/docker-example
 
 解题结束后，程序重启容器以结束后台进程，保留文件改动，再复制原始测试和依赖。例题直接运行 `tests/test.sh`。正式题目运行由该脚本生成的 `offline.sh`，替换下载和安装步骤，保留原测试文件、pytest 参数和计分分支。运行记录含离线脚本的 SHA-256 摘要。
 
-`/logs/verifier/reward.txt` 的分数为 1 才算通过。正式题还需提供包含测试记录的 `ctrf.json`。超时、缺少有效报告或分数无效时程序停止，保留已有结果，不把缺分当成零分。
+`/logs/verifier/reward.txt` 的分数为 1 才算通过。正式题还需提供包含测试记录的 `ctrf.json`。评分超时、报告缺失或无效、分数无效时，程序将该次尝试记为缺分，保留已有结果并停止运行。
 
 ## 隔离范围
 
